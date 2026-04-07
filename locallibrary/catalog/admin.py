@@ -7,11 +7,13 @@ from .models import Author, Genre, Book, BookInstance
 admin.site.register(Genre)
 # admin.site.register(BookInstance)
 
+class BookInline(admin.TabularInline):
+    model = Book
 
 class AuthorAdmin(admin.ModelAdmin):
     list_display = ('last_name', 'first_name', 'date_of_birth', 'date_of_death')
     fields = ['first_name', 'last_name', ('date_of_birth', 'date_of_death')]
-
+    inlines = [BookInline]
 admin.site.register(Author, AuthorAdmin)
 
 class BooksInstanceInline(admin.TabularInline):
@@ -34,3 +36,5 @@ class BookInstance(admin.ModelAdmin):
             'fields': ('status', 'due_back')
             })
         )
+
+    list_display = ('book', 'status', 'due_back', 'id')
